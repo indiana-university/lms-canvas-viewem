@@ -1,0 +1,56 @@
+# Description
+# -----------
+# Runs View'em's Automated Functional Tests (ViewemAfts, `mvn test -P afts`) against a Selenium Grid
+# and publishes the results for the AFT dashboard.
+#
+# Setup
+# -----
+# 1. Create the following secrets inside GitHub:
+#    - LMS_MAVEN_SETTINGS (Base64 encoded settings.xml file)
+#    - VAULT_APPROLE_ID / VAULT_SECRET_ID (Vault approle used to read the test user password)
+#    - NOTIFICATION_WEBHOOK (Teams Workflows webhook), optional
+# 2. Optionally create the repository variable NOTIFICATION_TITLE (text of the run link in the notification)
+
+name: Launch AFTs
+
+on:
+  workflow_dispatch:
+    inputs:
+      use_browser:
+        required: true
+        options:
+          - chrome
+          - firefox
+        description: Select browser
+        type: choice
+        default: chrome
+      tags:
+        description: 'Cucumber tags to run: one tag, a comma-separated list (any of them), or a tag expression like "@nightly and not @wip". Leave blank to run everything.'
+        type: string
+        required: false
+        default: '@nightly'
+  schedule:
+    # Run weekdays at 03 UTC
+    - cron: '12 03 * * MON-FRI'
+  push:
+    branches:
+      - afts
+
+jobs:
+  afts:
+    permissions:
+      contents: read
+      checks: write
+    uses: indiana-university/lms-githubaction-library/.github/workflows/afts.yml@v1
+    with:
+      java_version: '25'
+      maven_args: '-P afts'
+      environment: snd
+      browser: ${{ inputs.use_browser }}
+      tags: ${{ inputs.tags }}
+      notification_title: ${{ vars.NOTIFICATION_TITLE }}
+    secrets:
+      LMS_MAVEN_SETTINGS: ${{ secrets.LMS_MAVEN_SETTINGS }}
+      VAULT_APPROLE_ID: ${{ secrets.VAULT_APPROLE_ID }}
+      VAULT_SECRET_ID: ${{ secrets.VAULT_SECRET_ID }}
+      NOTIFICATION_WEBHOOK: ${{ secrets.NOTIFICATION_WEBHOOK }}

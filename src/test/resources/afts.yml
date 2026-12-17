@@ -1,0 +1,11 @@
+# Configuration for View'em's AFTs (ViewemAfts, run with: mvn test -P afts).
+# Named afts.yml so it stays separate from the tool's own application.yml. Override any value with -D, e.g.
+#   -D afts.base-url=https://iu.test.instructure.com -D afts.driver-mode=remote
+
+afts:
+  # local = browser on this machine; remote = Selenium Grid at selenium-grid-url (CI and dev containers)
+  driver-mode: local
+  selenium-grid-url: http://localhost:4444/wd/hub
+  base-url: https://iu.beta.instructure.com
+  browser: firefox
+  headless: false

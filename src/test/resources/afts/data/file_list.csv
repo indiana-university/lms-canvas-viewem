@@ -1,0 +1,9 @@
+Description,File_name,Error_Msg
+usernames not in the current course,Usernames_Not_In_Current_Course.csv,"The following user(s) are not in this course: ags1, aaaags2@gmail.com. Data for these users will be discarded."
+usernames in mixed case,Usernames_Mixed_Case.csv,
+usernames not in existing in Canvas,Username_Not_In_Canvas.csv,The following user(s) are not in this course: wxyz. Data for these users will be discarded.
+a column heading with more than 255 characters,ColumnName_over255.csv,"One or more cells in your worksheet exceeds the field size limit (255 characters for column headers, 4000 characters for cell data)."
+a comment over 4000 characters,Comment_4005.csv,"One or more cells in your worksheet exceeds the field size limit (255 characters for column headers, 4000 characters for cell data)."
+no usernames in the first column,Usernames_Not_In_First_Column.csv,"Your CSV file must contain at least two rows and two columns. The first column may not contain empty cells."
+empty cells between usernames in the first column,Empty_Cells_In_First_Column.csv,"Your CSV file must contain at least two rows and two columns. The first column may not contain empty cells."
+valid file,Valid_file.csv,

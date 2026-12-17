@@ -45,7 +45,7 @@ jobs:
     with:
       java_version: '25'
       maven_args: '-P afts'
-      environment: snd
+      environment: reg
       browser: ${{ inputs.use_browser }}
       tags: ${{ inputs.tags }}
       notification_title: ${{ vars.NOTIFICATION_TITLE }}

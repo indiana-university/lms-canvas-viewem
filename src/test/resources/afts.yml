@@ -7,5 +7,5 @@ afts:
   driver-mode: local
   selenium-grid-url: http://localhost:4444/wd/hub
   base-url: https://iu.beta.instructure.com
-  browser: firefox
+  browser: chrome
   headless: false
